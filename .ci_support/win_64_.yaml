@@ -1,5 +1,7 @@
 c_compiler:
-- vs2022
+- vs
+c_compiler_version:
+- '2022'
 c_stdlib:
 - vs
 channel_sources:
@@ -7,7 +9,11 @@ channel_sources:
 channel_targets:
 - conda-forge main
 cxx_compiler:
-- vs2022
+- vs
+cxx_compiler_version:
+- '2022'
+gettext:
+- '0.22'
 krb5:
 - '1.22'
 openssl:
@@ -15,6 +21,6 @@ openssl:
 perl:
 - 5.32.1
 python_min:
-- '3.10'
+- '3.11'
 target_platform:
 - win-64
