@@ -4,17 +4,13 @@ build_platform:
   # can't go native yet due to missing perl:
   # https://github.com/conda-forge/perl-feedstock/pull/81
   win_arm64: win_64
-conda_build:
-  pkg_format: '2'
+conda_build_tool: rattler-build
 conda_forge_output_validation: true
+conda_install_tool: pixi
 github:
   branch_name: main
   tooling_branch_name: main
 provider:
   linux_aarch64: default
   osx_arm64: default
-remote_ci_setup:
-  - conda-forge-ci-setup=4
-  # something similar to https://github.com/conda/conda-build/issues/5885
-  - conda-build<26.9
 test: native_and_emulated
