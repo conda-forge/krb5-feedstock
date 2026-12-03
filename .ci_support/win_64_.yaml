@@ -14,8 +14,6 @@ cxx_compiler_version:
 - '2022'
 gettext:
 - '0.22'
-krb5:
-- '1.22'
 openssl:
 - '3.5'
 perl:
