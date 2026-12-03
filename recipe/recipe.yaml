@@ -13,7 +13,7 @@ source:
     - patches/0001-Add-libkrb5support-to-gssrpc-library-dependencies.patch
 
 build:
-  number: 0
+  number: 1
 
 outputs:
   - package:
