@@ -7,9 +7,6 @@ package:
 source:
   url: https://github.com/krb5/krb5/archive/krb5-{{ version }}-final.tar.gz
   sha256: 4b1d2f8317e17a5848c62a1af460e00cdd6e8ef0fe267f6e6d1a4bc73a0e416d
-  patches:
-    # see https://github.com/krb5/krb5/pull/1528
-    - patches/0001-fix-windows-arm64-cross-build.patch  # [win]
 
 build:
   number: 0
