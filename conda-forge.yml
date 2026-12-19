@@ -13,8 +13,6 @@ github:
 provider:
   linux_aarch64: default
   osx_arm64: default
-remote_ci_setup:
-  - conda-forge-ci-setup=4
-  # something similar to https://github.com/conda/conda-build/issues/5885
-  - conda-build<26.9
 test: native_and_emulated
+conda_build_tool: rattler-build
+conda_install_tool: pixi
