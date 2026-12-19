@@ -1,7 +1,7 @@
-From 98832077e134cff3b0a361c84492297598c52ad8 Mon Sep 17 00:00:00 2001
+From 6a35fb53ad15fb81e5a11ef97e1e0eeeaaeb1d5c Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Wed, 25 Feb 2026 19:05:40 -0500
-Subject: [PATCH 1/2] Use X509_check_host() to verify KKDCP server cert
+Subject: [PATCH] Use X509_check_host() to verify KKDCP server cert
 
 In the k5tls module, rely on X509_check_host() and
 X509_check_ip_asc(), which were added in OpenSSL 1.0.2, instead of
@@ -18,7 +18,7 @@ ticket: 9198 (new)
  1 file changed, 6 insertions(+), 205 deletions(-)
 
 diff --git a/src/plugins/tls/k5tls/openssl.c b/src/plugins/tls/k5tls/openssl.c
-index 3b0b29a5f..7763327b7 100644
+index 748722047..7763327b7 100644
 --- a/src/plugins/tls/k5tls/openssl.c
 +++ b/src/plugins/tls/k5tls/openssl.c
 @@ -91,218 +91,19 @@ flush_errors(krb5_context context)
@@ -101,7 +101,7 @@ index 3b0b29a5f..7763327b7 100644
 -    ext = X509_get_ext_by_NID(x, NID_subject_alt_name, -1);
 -    if (ext < 0)
 -        return NULL;
--    san_ext = X509_get_ext(x, ext);
+-    san_ext = (X509_EXTENSION *)X509_get_ext(x, ext);
 -    if (san_ext == NULL)
 -        return NULL;
 -    return X509V3_EXT_d2i(san_ext);
@@ -114,7 +114,7 @@ index 3b0b29a5f..7763327b7 100644
 -{
 -    X509_NAME *name;
 -
--    name = X509_get_subject_name(x);
+-    name = (X509_NAME *)X509_get_subject_name(x);
 -    if (name == NULL)
 -        return -1;
 -    return X509_NAME_get_text_by_NID(name, NID_commonName, buf, bufsize);

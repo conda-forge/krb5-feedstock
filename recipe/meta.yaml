@@ -10,8 +10,6 @@ source:
   patches:
     # backport https://github.com/krb5/krb5/pull/1490
     - patches/0001-Use-X509_check_host-to-verify-KKDCP-server-cert.patch
-    # backport https://github.com/krb5/krb5/pull/1564
-    - patches/0002-Add-libkrb5support-to-gssrpc-library-dependencies.patch
 
 build:
   number: 0
