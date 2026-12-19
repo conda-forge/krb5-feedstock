@@ -71,12 +71,17 @@ outputs:
         - autoconf
         - bison
         - make
+        - libtool
         - pkgconf
         - python ${{ python_min }}.*
         - gettext
       host:
+        # krb5 in host so that only the static libraries end up in this package
+        - ${{ pin_subpackage('krb5', exact=True) }}
         - libedit
         - openssl
+        - if: linux
+          then: keyutils
       run:
         - ${{ pin_subpackage('krb5', exact=True) }}
     tests:
