@@ -55,20 +55,20 @@ outputs:
         - {{ stdlib('c') }}
         - {{ compiler('c') }}
         - {{ compiler('cxx') }}
-        - autoconf    # [unix]
-        - bison       # [unix]
-        - make        # [unix]
-        - pkgconf     # [unix]
+        - autoconf
+        - bison
+        - make
+        - pkgconf
         - python {{ python_min }}
         - gettext
       host:
-        - libedit     # [unix]
+        - libedit
         - openssl
       run:
         - {{ pin_subpackage('krb5', exact=True) }}
     test:
       commands:
-        - test -f ${PREFIX}/lib/libk5crypto.a  # [unix]
+        - test -f ${PREFIX}/lib/libk5crypto.a
 
 about:
   home: http://web.mit.edu/kerberos/
