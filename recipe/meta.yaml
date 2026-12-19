@@ -1,4 +1,4 @@
-{% set version = "1.22.3" %}
+{% set version = "1.22.5" %}
 
 package:
   name: krb5
@@ -6,7 +6,7 @@ package:
 
 source:
   url: https://github.com/krb5/krb5/archive/krb5-{{ version }}-final.tar.gz
-  sha256: 4b1d2f8317e17a5848c62a1af460e00cdd6e8ef0fe267f6e6d1a4bc73a0e416d
+  sha256: cf34b55403bbca867b0813f82c51d0a6f79358ada5462cb7850b51e9d62fd9e1
   patches:
     # backport https://github.com/krb5/krb5/pull/1490
     - patches/0001-Use-X509_check_host-to-verify-KKDCP-server-cert.patch
@@ -14,7 +14,7 @@ source:
     - patches/0002-Add-libkrb5support-to-gssrpc-library-dependencies.patch
 
 build:
-  number: 1
+  number: 0
   run_exports:
     # stable within minor revisions: https://abi-laboratory.pro/tracker/timeline/krb5/
     - {{ pin_subpackage('krb5', max_pin='x.x') }}
