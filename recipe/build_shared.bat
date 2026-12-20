@@ -5,6 +5,7 @@ set NO_LEASH=1
 :: target for output directories. With "\nul", nmake considers wconfig.exe out
 :: of date and rebuilds it, overwriting the build-machine wconfig.exe we
 :: prebuild when cross-compiling.
+:: drop once https://github.com/prefix-dev/rattler-build/issues/3034 is fixed
 set OS=Windows_NT
 
 :: Finds stdint.h from msinttypes.
