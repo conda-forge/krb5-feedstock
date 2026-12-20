@@ -1,5 +1,12 @@
 set NO_LEASH=1
 
+:: rattler-build does not forward OS from the host environment; krb5's
+:: config/win-pre.in uses it to decide between "<dir>" and "<dir>\nul" as the
+:: target for output directories. With "\nul", nmake considers wconfig.exe out
+:: of date and rebuilds it, overwriting the build-machine wconfig.exe we
+:: prebuild when cross-compiling.
+set OS=Windows_NT
+
 :: Finds stdint.h from msinttypes.
 set INCLUDE=%LIBRARY_INC%;%INCLUDE%
 
