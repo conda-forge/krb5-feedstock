@@ -94,9 +94,18 @@ outputs:
       - if: linux
         then:
           script:
-            - pkg-config --static --libs mit-krb5 | grep -e -lkeyutils
+            # Link krb5 statically and the rest shared. With plain -lkrb5 the linker
+            # takes the shared library, which hides missing dependencies.
+            - FLAGS=$(pkg-config --static --cflags --libs mit-krb5 | sed -E 's/-l(krb5|k5crypto|com_err|krb5support)\b/-l:lib\1.a/g')
+            - $CC test_static.c -o test_static $FLAGS -Wl,-rpath,$CONDA_PREFIX/lib
+            - ./test_static
+          files:
+            recipe:
+              - test_static.c
           requirements:
             run:
+              - ${{ compiler('c') }}
+              - ${{ stdlib('c') }}
               - pkg-config
 
 about:
