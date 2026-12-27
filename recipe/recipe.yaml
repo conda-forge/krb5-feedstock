@@ -11,9 +11,12 @@ source:
   patches:
     # backport https://github.com/krb5/krb5/pull/1490
     - patches/0001-Use-X509_check_host-to-verify-KKDCP-server-cert.patch
+    # List keyutils and others in mit-krb5.pc for static linking, backport of
+    # https://github.com/krb5/krb5/commit/9a27137bfa04f9ae79b19cce7cdb05680dfe844e
+    - patches/0002-Add-MACOS_FRAMEWORK-to-static-link-flags.patch
 
 build:
-  number: 1
+  number: 2
 
 outputs:
   - package:
@@ -88,6 +91,22 @@ outputs:
       - package_contents:
           files:
             - lib/libk5crypto.a
+      - if: linux
+        then:
+          script:
+            # Link krb5 statically and the rest shared. With plain -lkrb5 the linker
+            # takes the shared library, which hides missing dependencies.
+            - FLAGS=$(pkg-config --static --cflags --libs mit-krb5 | sed -E 's/-l(krb5|k5crypto|com_err|krb5support)\b/-l:lib\1.a/g')
+            - $CC test_static.c -o test_static $FLAGS -Wl,-rpath,$CONDA_PREFIX/lib
+            - ./test_static
+          files:
+            recipe:
+              - test_static.c
+          requirements:
+            run:
+              - ${{ compiler('c') }}
+              - ${{ stdlib('c') }}
+              - pkg-config
 
 about:
   homepage: http://web.mit.edu/kerberos
